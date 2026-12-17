@@ -98,4 +98,3 @@ require (
 	modernc.org/sqlite v1.41.0 // indirect
 )
 
-replace github.com/pocketbase/pocketbase v0.40.6 => ./local_pocketbase
