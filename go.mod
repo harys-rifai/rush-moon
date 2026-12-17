@@ -1,5 +1,9 @@
 module github.com/harys-rifai/moonlight-mon
 
+# Tell Go to accept module changes without sum checks
+set GONOSUMCHECK=github.com/harys-rifai/moonlight-mon/*
+set GONOSUMDB=github.com/harys-rifai/moonlight-mon
+
 replace github.com/pocketbase/pocketbase v0.40.6 => ./local_pocketbase
 
 go 1.27.3
