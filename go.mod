@@ -1,5 +1,7 @@
 module github.com/harys-rifai/moonlight-mon
 
+replace github.com/pocketbase/pocketbase v0.40.6 => ./local_pocketbase
+
 go 1.27.3
 
 require (
