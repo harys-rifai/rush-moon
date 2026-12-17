@@ -1,0 +1,12 @@
+[package]
+name = "moonlight-agent"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.21"
+thiserror = "1"
