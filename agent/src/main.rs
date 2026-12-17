@@ -1,9 +1,9 @@
 use clap::Parser;
 use sha2::{Sha256, Digest};
-use hex::FromHex;
+use hex;
 use base64::{Engine, engine::general_purpose};
 use std::fs;
-use std::path::Path;
+use std::process;
 
 /// SSH Public Key Structure
 #[derive(Debug, Clone)]
@@ -50,6 +50,12 @@ impl SshPublicKey {
     pub fn key_type_str(&self) -> &str { &self.key_type }
     /// Get key comment string
     pub fn comment_str(&self) -> &str { &self.comment }
+}
+
+/// Generate fingerprint from key blob
+pub fn generate_fingerprint(key_blob: &str) -> Result<String, String> {
+    let key = SshPublicKey::from_blob(key_blob)?;
+    Ok(key.fingerprint())
 }
 
 /// Parse multiple SSH keys from blobs (equivalent to agent.ParseKeys())
@@ -128,7 +134,7 @@ struct Cli {
     version: bool,
     #[arg(short = 'h', long = "help")]
     help: bool,
-    #[arg(subcommand)]
+    #[command(subcommand)]
     command: Option<Command>,
 }
 
