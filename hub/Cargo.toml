@@ -9,7 +9,6 @@ clap = { version = "4", features = ["derive"] }
 tokio-postgres = { version = "0.7", features = ["runtime"] }
 postgres = "0.19"
 uuid = { version = "1", features = ["v4"] }
-sqlx = { version = "0.7", features = ["postgres", "runtime-tokio-native-tls"] }
 thiserror = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
