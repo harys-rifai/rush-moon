@@ -1,0 +1,14 @@
+/Users/harysrifai/web/x-moon/target/debug/build/serde/1134ba850be66eb7/out/serde-1134ba850be66eb7.d: /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/harysrifai/web/x-moon/target/debug/build/serde/af53e9e26a8b3695/out/private.rs
+
+/Users/harysrifai/web/x-moon/target/debug/build/serde/1134ba850be66eb7/out/libserde-1134ba850be66eb7.rlib: /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/harysrifai/web/x-moon/target/debug/build/serde/af53e9e26a8b3695/out/private.rs
+
+/Users/harysrifai/web/x-moon/target/debug/build/serde/1134ba850be66eb7/out/libserde-1134ba850be66eb7.rmeta: /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/harysrifai/web/x-moon/target/debug/build/serde/af53e9e26a8b3695/out/private.rs
+
+/Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/Users/harysrifai/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/Users/harysrifai/web/x-moon/target/debug/build/serde/af53e9e26a8b3695/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/harysrifai/web/x-moon/target/debug/build/serde/af53e9e26a8b3695/out

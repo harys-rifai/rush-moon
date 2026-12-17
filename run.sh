@@ -1,6 +1,7 @@
 #!/bin/bash
 # run.sh - Run Moonlight applications using Rust + Rush monorepo management
 
+export PATH=/opt/homebrew/opt/rustup/bin:$PATH
 cd "$(dirname "$0")"
 
 echo "=== Rush-Managed Moonlight Applications ==="
@@ -12,7 +13,13 @@ if ! command -v rush &> /dev/null; then
     exit 1
 fi
 
-# Build applications using Rust workspace
+# Ensure Cargo is available
+if ! command -v cargo &> /dev/null; then
+    echo "Error: Cargo not found. Install Rust via rustup"
+    exit 1
+fi
+
+# Build Rust workspace
 echo "Building Rust workspace..."
 cargo build --workspace 2>&1
 
@@ -22,20 +29,16 @@ echo "Starting applications..."
 case "${1:-all}" in
     1|agent)
         echo "Starting moonlight-agent..."
-        # Run the compiled Rust binary
         ./target/debug/moonlight-agent
         ;;
     2|hub)
         echo "Starting moonlight-hub..."
-        # Run the compiled Rust binary
         ./target/debug/moonlight-hub
         ;;
     all|*)
         echo "Starting both applications..."
-        # Run agent in background
         (./target/debug/moonlight-agent) &
         AGENT_PID=$!
-        # Run hub in background
         (./target/debug/moonlight-hub) &
         HUB_PID=$!
         echo "Agent PID: $AGENT_PID"
@@ -44,6 +47,3 @@ case "${1:-all}" in
         wait
         ;;
 esac
-EOF
-chmod +x /Users/harysrifai/web/x-moon/run.sh
-echo 'run.sh updated for Rust workspace'

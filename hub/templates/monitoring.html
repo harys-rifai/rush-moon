@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonlight - Monitoring</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+        }
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 1.5rem 0;
+        }
+        .sidebar h3 { padding: 0 1.5rem 1rem 1.5rem; font-size: 1.1rem; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { padding: 0.8rem 1.5rem; }
+        .sidebar li a { color: #bdc3c7; text-decoration: none; }
+        .sidebar li a:hover, .sidebar li.active a { color: #3498db; }
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 { color: #2c3e50; }
+        .user-info { color: #7f8c8d; }
+        .monitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .monitor-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .monitor-card h3 { color: #7f8c8d; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 1rem; }
+        .metric { display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
+        .metric-label { color: #7f8c8d; }
+        .metric-value { font-weight: bold; color: #2c3e50; }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-online { background: #2ecc71; }
+        .status-offline { background: #e74c3c; }
+        .status-warning { background: #f39c12; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        th { background: #f8f9fa; color: #7f8c8d; font-weight: 600; }
+        tr:hover { background: #f5f7fa; }
+        .btn-refresh { margin-top: 1rem; }
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+        }
+        button:hover { opacity: 0.9; }
+        .logout { margin-top: 1rem; }
+        .logout a { color: #e74c3c; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3>Moonlight</h3>
+        <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li class="active"><a href="/monitoring">Monitoring</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <div class="header">
+            <h1>Monitoring</h1>
+            <div class="user-info">Welcome, {{username}}</div>
+        </div>
+        <div class="monitor-grid">
+            <div class="monitor-card">
+                <h3>CPU Usage</h3>
+                <div class="metric">
+                    <span class="metric-label">Average</span>
+                    <span class="metric-value">42%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Peak</span>
+                    <span class="metric-value">78%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Status</span>
+                    <span class="metric-value" style="color: #2ecc71;">Normal</span>
+                </div>
+            </div>
+            <div class="monitor-card">
+                <h3>Memory</h3>
+                <div class="metric">
+                    <span class="metric-label">Used</span>
+                    <span class="metric-value">4.2 GB</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Available</span>
+                    <span class="metric-value">7.8 GB</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Usage</span>
+                    <span class="metric-value" style="color: #f39c12;">35%</span>
+                </div>
+            </div>
+            <div class="monitor-card">
+                <h3>Disk I/O</h3>
+                <div class="metric">
+                    <span class="metric-label">Read</span>
+                    <span class="metric-value">120 MB/s</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Write</span>
+                    <span class="metric-value">85 MB/s</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Status</span>
+                    <span class="metric-value" style="color: #2ecc71;">Normal</span>
+                </div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Agent</th>
+                    <th>Status</th>
+                    <th>CPU</th>
+                    <th>Memory</th>
+                    <th>Last Seen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each agents}}
+                <tr>
+                    <td>{{name}}</td>
+                    <td>
+                        <span class="status-indicator status-{{status}}"></span>
+                        {{status}}
+                    </td>
+                    <td>{{cpu}}%</td>
+                    <td>{{memory}}%</td>
+                    <td>{{last_seen}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        <button class="btn-refresh" onclick="location.reload()">Refresh Data</button>
+        <div class="logout">
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

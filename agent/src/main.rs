@@ -14,7 +14,6 @@ pub struct SshPublicKey {
 }
 
 impl SshPublicKey {
-    /// Parse SSH key from base64 blob (equivalent to agent.ParseKeys())
     pub fn from_blob(blob: &str) -> Result<Self, String> {
         let parts: Vec<&str> = blob.splitn(3, ' ').collect();
         if parts.len() != 3 {
@@ -38,7 +37,6 @@ impl SshPublicKey {
         })
     }
 
-    /// Get key fingerprint (equivalent to agent.GetFingerprint())
     pub fn fingerprint(&self) -> String {
         let mut hasher = Sha256::new();
         hasher.update(&self.key_data);
@@ -46,19 +44,15 @@ impl SshPublicKey {
         hex::encode(result)
     }
 
-    /// Get key type string
     pub fn key_type_str(&self) -> &str { &self.key_type }
-    /// Get key comment string
     pub fn comment_str(&self) -> &str { &self.comment }
 }
 
-/// Generate fingerprint from key blob
 pub fn generate_fingerprint(key_blob: &str) -> Result<String, String> {
     let key = SshPublicKey::from_blob(key_blob)?;
     Ok(key.fingerprint())
 }
 
-/// Parse multiple SSH keys from blobs (equivalent to agent.ParseKeys())
 pub fn parse_keys(blobs: &[&str]) -> Result<Vec<SshPublicKey>, String> {
     let mut keys = Vec::new();
     for blob in blobs {
@@ -70,29 +64,24 @@ pub fn parse_keys(blobs: &[&str]) -> Result<Vec<SshPublicKey>, String> {
     Ok(keys)
 }
 
-/// Single key parse (convenience wrapper)
 pub fn parse_single_key(blob: &str) -> Result<SshPublicKey, String> {
     SshPublicKey::from_blob(blob)
 }
 
-/// Get data directory (equivalent to agent.GetDataDir)
 pub fn get_data_dir() -> String {
     dirs::home_dir()
         .map(|d| d.join(".moonlight-agent").to_string_lossy().to_string())
         .unwrap_or_else(|| ".moonlight-agent".to_string())
 }
 
-/// Get address (equivalent to agent.GetAddress)
 pub fn get_address(listen: &str) -> String {
     listen.to_string()
 }
 
-/// Environment variable helper (equivalent to utils.GetEnv)
 pub fn get_env(key: &str, default: Option<&str>) -> Option<String> {
     std::env::var(key).ok().filter(|s| !s.is_empty()).or(default.map(|d| d.to_string()))
 }
 
-/// Load public keys from various sources (equivalent to loadPublicKeys)
 async fn load_public_keys(
     cli_key: Option<&str>,
     env_key: Option<&str>,
@@ -115,10 +104,6 @@ async fn load_public_keys(
     Err("no key provided: must set -key flag, KEY env var, or KEY_FILE env var".to_string())
 }
 
-// ============================================================
-// CLI Structure (equivalent to cmdOptions struct + main)
-// ============================================================
-
 #[derive(Parser)]
 #[command(name = "moonlight-agent")]
 struct Cli {
@@ -132,29 +117,21 @@ struct Cli {
     token: Option<String>,
     #[arg(short = 'v', long = "version")]
     version: bool,
-    #[arg(short = 'h', long = "help")]
-    help: bool,
     #[command(subcommand)]
     command: Option<Command>,
 }
 
 #[derive(clap::Subcommand)]
 enum Command {
-    /// View or reset the agent fingerprint
     Fingerprint { view: String, #[arg(long = "reset")] reset: bool },
     Health,
     Update,
 }
 
-// ============================================================
-// Main Entry Point
-// ============================================================
-
 #[tokio::main]
 async fn main() {
     let cli = Cli::parse();
 
-    // Handle subcommands that don't require full flag parsing
     match &cli.command {
         Some(Command::Fingerprint { view: _, reset }) => {
             let data_dir = dirs::home_dir().expect("home dir");
@@ -165,16 +142,13 @@ async fn main() {
                 }
                 println!("Fingerprint reset. A new one will be generated on next start.");
             } else {
-                // View fingerprint - try to load from env or key file
                 let env_key = std::env::var("KEY").ok();
-                let key_file = std::env::var("KEY_FILE").ok();
+                let key_file_env = std::env::var("KEY_FILE").ok();
+                let default_key_path: Option<String> = dirs::home_dir()
+                    .map(|d| d.join(".ssh").join("moonlight_key").to_string_lossy().to_string());
                 let key_to_view = cli.key.as_deref()
                     .or(env_key.as_deref())
-                    .or_else(|| {
-                        dirs::home_dir()
-                            .map(|d| d.join(".ssh").join("moonlight_key").to_string_lossy().to_string())
-                            .as_deref()
-                    });
+                    .or(default_key_path.as_deref());
                 match key_to_view {
                     Some(key_blob) => {
                         match generate_fingerprint(key_blob) {
@@ -197,23 +171,10 @@ async fn main() {
         None => {
             let version = env!("CARGO_PKG_VERSION");
             if cli.version { println!("moonlight-agent{}", version); }
-            else if cli.help {
-                println!("Usage: moonlight-agent [command] [flags]");
-                println!("");
-                println!("Commands:");
-                println!("  fingerprint  View or reset the agent fingerprint");
-                println!("  health       Check if the agent is running");
-                println!("  update       Update to the latest version");
-                println!("");
-                println!("Flags:");
-                println!("  -k, --key       Public key(s) for SSH authentication: inline key material or path to a key file");
-                println!("  -l, --listen    Listen address or port");
-                println!("  -u, --url       URL of the Moonlight hub");
-                println!("  -t, --token     Token to use for authentication");
-            } else {
+            else {
                 let env_key = std::env::var("KEY").ok();
-                let key_file = std::env::var("KEY_FILE").ok();
-                match load_public_keys(cli.key.as_deref(), env_key.as_deref(), key_file.as_deref()).await {
+                let key_file_env = std::env::var("KEY_FILE").ok();
+                match load_public_keys(cli.key.as_deref(), env_key.as_deref(), key_file_env.as_deref()).await {
                     Ok(keys) => {
                         println!("Loaded {} SSH key(s)", keys.len());
                         for key in &keys {
